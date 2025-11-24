@@ -1,0 +1,82 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# System config
+#--------------------------------------------------------------------------------------------
+# When the variables are commented, the system doesn't load a previous session or not store the current one
+# If the LoadFile doesn't exist, the system give a message and create a new Atlas from scratch
+#System.LoadAtlasFromFile: "Session_GoPro_Underwater"
+# The store file is created from the current session, if a file with the same name exists it is deleted
+#System.SaveAtlasToFile: "Session_GoPro_Underwater"
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters. 
+#--------------------------------------------------------------------------------------------
+File.version: "1.0"
+
+Camera.type: "PinHole"
+
+# Camera calibration and distortion parameters (OpenCV) 
+# Based on underwater calibration results from thesis (Table 7 - Wide Lens)
+Camera1.fx: 1241.220
+Camera1.fy: 1242.730
+Camera1.cx: 961.886
+Camera1.cy: 545.932
+
+Camera1.k1: 0.011
+Camera1.k2: 0.005
+Camera1.p1: 0.003
+Camera1.p2: 0.001
+
+# Original image resolution (GoPro Hero 10 - 1080p)
+Camera.width: 1920
+Camera.height: 1080
+
+# Optionally resize for faster processing (adjust based on your needs)
+# Comment these out if you want to use full resolution
+#Camera.newWidth: 1280
+#Camera.newHeight: 720
+
+# Camera frames per second (GoPro Hero 10 at 1080p)
+Camera.fps: 30
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+Camera.RGB: 1
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+# ORB Extractor: Number of features per image
+# Increased from default (1000) due to underwater feature detection challenges
+ORBextractor.nFeatures: 6000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# Lowered thresholds for underwater environment with reduced contrast
+ORBextractor.iniThFAST: 25
+ORBextractor.minThFAST: 10
+
+ORBmatcher.thHigh: 120
+ORBmatcher.thHigh: 0.9
+
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0
